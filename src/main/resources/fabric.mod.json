@@ -4,7 +4,7 @@
 	"version": "${mod_version}",
 	"name": "Twilight Forest - C2ME Density Function Compat",
 	"description": "Registers Twilight Forest's custom density functions into C2ME's DFC compiler (JVM bytecode + OpenCL), so the Twilight Forest dimension can use C2ME's optimized worldgen pipelines without crashing.",
-	"authors": ["雾雨卢本伟"],
+	"authors": ["宇佐煎香鱼"],
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
