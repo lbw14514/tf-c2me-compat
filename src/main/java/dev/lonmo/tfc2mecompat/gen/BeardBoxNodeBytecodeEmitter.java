@@ -51,11 +51,11 @@ public final class BeardBoxNodeBytecodeEmitter implements BytecodeEmitter<BeardB
 		void load();
 	}
 
+	// 坐标保持 int 压栈 COMPUTE_DESC 要的是 10 个 int 不是 double
 	private static void loadArrayElem(InstructionAdapter m, int arrayLocal, int idxLocal) {
 		m.load(arrayLocal, InstructionAdapter.OBJECT_TYPE);
 		m.load(idxLocal, Type.INT_TYPE);
 		m.aload(Type.INT_TYPE);
-		m.cast(Type.INT_TYPE, Type.DOUBLE_TYPE);
 	}
 
 	private static void pushArgs(BeardBoxNode node, InstructionAdapter m, CoordLoader x, CoordLoader y, CoordLoader z) {

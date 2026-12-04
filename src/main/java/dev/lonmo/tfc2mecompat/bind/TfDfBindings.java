@@ -43,13 +43,11 @@ import org.slf4j.LoggerFactory;
  * Branch conditions that depend on the record's constant fields are resolved at
  * emitter time. Dynamic branches become {@link RangeChoiceNode} guards; the
  * boundaries use a large negative sentinel (-1.0e18) as "negative infinity".
- * Measure-zero boundary points may take the other branch vs. vanilla's strict
- * comparisons, which has no observable effect on terrain.
+ * Guard bounds use the same operators as TF, so a Y boundary is a whole integer
+ * plane rather than a single point.
  *
  * <p>Not bound (falls back to DelegateNode):
  * <ul>
- *   <li>{@code BoxDensityFunction} — replicates vanilla's BEARD_KERNEL table
- *       lookup; needs a dedicated custom node + emitters (planned).</li>
  *   <li>{@code NoiseDensityRouter} / {@code ChunkCachedNoiseDensityRouter} —
  *       samples the biome registry per column; inherently un-representable in
  *       a stateless GPU kernel.</li>
@@ -188,11 +186,11 @@ public final class TfDfBindings {
 	}
 
 	private static AstNode bodyForTanhHill(TanhHillFunction f, AstNode dX, AstNode dZ, AstNode dY) {
-		// if (dY > 10 || dY < -10) return -1;
+		// TF 源码 if (dY > 10 || dY < -10) return -1 两端都含 10 本身
 		AstNode inYRange = bodyForTanhHill0(f, dX, dZ, dY);
-		return ltGuard(mul(dY, c(-1.0)), 10.0,
-				ltGuard(dY, 10.0, inYRange, c(-1.0)),
-				c(-1.0));
+		// -dY < -10 就是 dY > 10 不把阈值写成 11.0 是因为 dY 未必恒为整数
+		AstNode withinUpper = ltGuard(mul(dY, c(-1.0)), -10.0, c(-1.0), inYRange);
+		return ltGuard(dY, -10.0, c(-1.0), withinUpper);
 	}
 
 	private static AstNode bodyForTanhHill0(TanhHillFunction f, AstNode dX, AstNode dZ, AstNode dY) {

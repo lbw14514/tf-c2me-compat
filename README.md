@@ -1,64 +1,69 @@
-# tf-c2me-compat（暮色森林 × C2ME 兼容补丁）
+# 第一部分 普通使用者
 
-> **适用于**：MC **26.1.x / 26.2.x / 26w14a**，Fabric 与 NeoForge 双加载器，对应暮色森林 [Twilightforest-Re26](https://github.com/Lonmo0208/Twilightforest-Re26) 的全部生产分支（26.1.x / 26.2.x / 26w14a），C2ME 对应版本。**不支持** 26.3 开发线（`26.3.x-Fabric（-dev），尚在开发中、未实测 26.3 c2me本就不稳定（测试阶段） api未来变化就失效 所以没做）。
-## 这是什么
+## tf-c2me-compat 暮色森林 × C2ME 兼容补丁
 
-一个让 **暮色森林**（[Twilightforest-Re26](https://github.com/Lonmo0208/Twilightforest-Re26) 各生产分支）和 **C2ME** 兼容的补丁 mod。
+让暮色森林和 C2ME 一起跑得起来的兼容补丁 只补密度函数绑定 不带任何游戏内容
 
-C2ME 是区块生成性能优化 mod。
+> **免责声明** 装之前先备份存档 本 mod 按现状提供 不承诺任何版本下都不崩 出问题先卸掉本 mod 看能不能复现 再去提 issue
+
+作者 雾雨卢本伟
+
+## 适用于
+
+MC **26.1.x 26.2.x 26w14a** 三档 Fabric 与 NeoForge 双加载器 对应暮色森林 [Twilightforest-Re26](https://github.com/Lonmo0208/Twilightforest-Re26) 的 26.1.x 26.2.x 26w14a 生产分支 以及对应版本的 C2ME
+
+**不支持** 26.3 开发线 那一支还在开发 本补丁没实测 26.3 的 c2me 自己也还在测试阶段 上游 API 一变本补丁就失效
 
 ## 装了有什么效果
 
-- 暮色森林维度正常使用 C2ME 的多线程区块生成 ;
-- 暮色森林的地形函数接入 dfc 编译器，地形计算更快；
-- 装了 OpenCL 模块的环境下，开启 OpenCL 不再崩溃。
+- 暮色森林维度正常走 C2ME 的多线程区块生成
+- 暮色森林的自定义密度函数接进 C2ME 的 dfc 编译器 不再回落到 `DelegateNode`
+- 装了 OpenCL 模块的环境里 开 OpenCL 不再崩
 
 ## 版本对应表
 
 | 下载物 | 加载器 | MC 版本 | 对应暮色森林分支 |
 |---|---|---|---|
-| `tfc2mecompat-*+mc26.x-fabric.jar` | Fabric | 26.1.x / 26.2 / 26w14a | `26.1.x-Fabric` / `26.2.x-Fabric` / `26w14a-Fabric` |
-| `tfc2mecompat-*+mc26.x-neoforge.jar` | NeoForge | 26.1.x / 26.2 | `26.1.x` / `26.2.x` |
+| `tfc2mecompat-*+mc26.x-fabric.jar` | Fabric | 26.1.x 26.2 26w14a | `26.1.x-Fabric` `26.2.x-Fabric` `26w14a-Fabric` |
+| `tfc2mecompat-*+mc26.x-neoforge.jar` | NeoForge | 26.1.x 26.2 | `26.1.x` `26.2.x` |
 
-每个加载器只需一个 jar，配套对应加载器与 MC 版本的 C2ME 即可。
+每个加载器只需一个 jar 配套对应加载器与 MC 版本的 C2ME 即可
 
 ## 怎么用
 
-1. 按版本对应表准备好这些 mod（都放进 `mods` 文件夹）：
-   - 暮色森林（Twilightforest-Re26 对应版本）
-   - C2ME（[Modrinth](https://modrinth.com/mod/c2me)，对应你的加载器与 MC 版本）
-   - Fabric API（仅 Fabric 端需要）
-   - **本 mod**（去 [Releases](../../releases) 下载，或自行构建）
-2. 启用 OpenCL GPU 加速：装 [C2ME OpenCL 模块](https://modrinth.com/mod/c2me-ocl)（匹配你的 C2ME 版本）和 [ScalableLux](https://modrinth.com/mod/scalablelux)；
-3. 进游戏即可。
+1. 按版本对应表准备好这些 mod 全部放进 `mods` 文件夹
+   - 暮色森林 Twilightforest-Re26 对应版本
+   - C2ME [Modrinth](https://modrinth.com/mod/c2me) 对应你的加载器与 MC 版本
+   - Fabric API 仅 Fabric 端需要
+   - 本 mod 去 [Releases](../../releases) 下载 或自行构建
+2. 要 GPU 加速就再装 [C2ME OpenCL 模块](https://modrinth.com/mod/c2me-ocl)（匹配你的 C2ME 版本）和 [ScalableLux](https://modrinth.com/mod/scalablelux)
+3. 进游戏即可
 
-日志里出现 `[TF-C2ME-Compat] Twilight Forest <-> C2ME dfc bindings active` 就说明生效了。
+日志里出现 `[TF-C2ME-Compat] Twilight Forest <-> C2ME dfc bindings active` 就说明生效了
 
+## 它会改你的 c2me.toml
 
-## 自行构建（给开发者）（和上面的进行区分qwq）
+> **注意** 本 mod 启动时会改写 `config/c2me.toml` 里的两个键 都置成 `true`
+>
+> - `openclAccel.allowIncompatibilityFallback`
+> - `openclAccel.allowGPUDevices`
+>
+> 本次会话还会用 Unsafe 直接改 C2ME 的 `static final` 字段 让改动立刻生效
 
+为什么要改 `allowIncompatibilityFallback` OpenCL 模块遇到编不了的密度函数会直接崩世界 打开这个开关才会回落到正常路径
 
-先把以下 jar 放入 `libs/`（**C2ME 为 ARR 协议，禁止再分发，请自行获取**）：
+`allowGPUDevices` 是给 OpenCL 模块放开 GPU 设备授权 不想让它用 GPU 就自己把这一行改回 `false` 下次启动 C2ME 读到的是文件里的值
 
-| jar | 来源 |
-|---|---|
-| `twilightforest-26.2.jar` | 自行构建 Twilightforest-Re26（26.2.x-Fabric 分支 `gradlew build`；其余分支绑定类一致，可复用） |
-| `c2me-fabric-opts-dfc.jar` | C2ME 主 jar 解包 `META-INF/jars/` |
-| `c2me-fabric-base.jar` | 同上（`-all.jar`） |
-| `c2me-fabric-opts-accel-opencl.jar` | C2ME OpenCL 模块（可选，仅 OpenCL 路径需要） |
-| `minecraft-common-26.2.jar` | 任意 loom 26.2 项目缓存，或 MC 26.2 服务端 jar |
-| `fabric-loader-0.19.3.jar` | [FabricMC maven](https://maven.fabricmc.net/net/fabricmc/fabric-loader/) |
-| `fml-loader-11.0.16.jar` | [NeoForge maven](https://maven.neoforged.net/)（仅 NeoForge jar 需要） |
-| `asm-9.10.1.jar` / `asm-commons-9.10.1.jar`、`slf4j-api-2.0.16.jar` | Maven Central |
+**卸掉本 mod 不会把这两个键改回来** 想恢复自己进文件改
 
-```bash
-./gradlew build   # 产出 build/libs/ 下 fabric / neoforge 两个 jar
-```
+## 公式来源
 
-## 实测环境
-
-MC 26.2 + Fabric Loader 0.19.5 + C2ME 0.4.2-alpha.0.43 + OpenCL 模块+ 暮色森林 4.8.4208：主世界/下界/末地 OpenCL 正常运行，长时间游玩无崩溃。
+密度函数公式改写自 [Twilightforest-Re26](https://github.com/Lonmo0208/Twilightforest-Re26) 该仓库及其各分支的许可证 未核实 引用与再分发前请自行确认
 
 ## 许可
 
-MIT。C2ME 属其作者所有（ARR），本 mod 不包含、不修改、不分发 C2ME 的任何代码，仅通过其公开注册表接口（`McToAst` / `BytecodeGenRegistry` / `OpenCLCGenData`）注册兼容内容。
+MIT 本 mod 不包含不修改不分发 C2ME 与暮色森林的任何代码 只通过 C2ME 的公开注册表（`McToAst` `BytecodeGenRegistry` `OpenCLCGenData`）注册兼容内容 C2ME 属其作者所有 ARR
+
+## 想自己构建
+
+看 [DEVELOPING.md](DEVELOPING.md) 需要 JDK 25

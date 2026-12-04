@@ -84,7 +84,8 @@ public final class OpenclFallbackEnabler {
 	 * as bare booleans. Appends the key to the section if absent; creates the
 	 * section at EOF if that is missing too.
 	 */
-	private static String setKey(String content, String key, String value) {
+	// 包级可见 纯字符串函数 用例直接调 不碰文件
+	static String setKey(String content, String key, String value) {
 		Matcher header = OPENCL_SECTION.matcher(content);
 		int headerStart = -1;
 		int headerEnd = -1;

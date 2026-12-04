@@ -1,8 +1,8 @@
 package dev.lonmo.tfc2mecompat.neoforge;
 
 import dev.lonmo.tfc2mecompat.CompatInit;
-import java.nio.file.Path;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLPaths;
 
 /**
  * NeoForge entrypoint. C2ME's NeoForge port exposes the same dfc registries
@@ -13,6 +13,6 @@ import net.neoforged.fml.common.Mod;
 public class TfC2meCompatNeoForge {
 
 	public TfC2meCompatNeoForge() {
-		CompatInit.init(Path.of("config"));
+		CompatInit.init(FMLPaths.CONFIGDIR.get());
 	}
 }

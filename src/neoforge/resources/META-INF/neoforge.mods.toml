@@ -4,15 +4,15 @@ license="MIT"
 
 [[mods]]
 modId="tfc2mecompat"
-version="1.1.1"
+version="${mod_version}"
 displayName="Twilight Forest - C2ME Density Function Compat"
-authors="Lonmo"
+authors="雾雨卢本伟"
 description='''Registers Twilight Forest's custom density functions into C2ME's DFC compiler (JVM + OpenCL), so the Twilight Forest dimension can use C2ME's optimized worldgen pipelines without crashing.'''
 
 [[dependencies.tfc2mecompat]]
 	modId="minecraft"
 	type="required"
-	versionRange="[26.1,)"
+	versionRange="[26.1,26.3)"
 	ordering="NONE"
 	side="BOTH"
 

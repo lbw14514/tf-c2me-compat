@@ -1,8 +1,5 @@
-// Plain java build — no loom needed:
-// this compat mod never calls Minecraft members directly (class names only),
-// and MC 26.x ships unobfuscated, so no remapping is required at all.
-// Produces two jars: Fabric (fabric.mod.json) and NeoForge (neoforge.mods.toml);
-// the binding code itself is loader-agnostic.
+// 不用 loom 直接拿原版 jar 编译 MC 26.x 不混淆 无需 remap
+// 产物两个 jar Fabric 与 NeoForge 绑定代码与加载器无关
 plugins {
 	id 'java'
 }
@@ -38,6 +35,10 @@ repositories {
 dependencies {
 	compileOnly fileTree(dir: 'libs', include: '*.jar')
 	neoforgeImplementation files("libs/fml-loader-11.0.16.jar")
+
+	// 用例要反射 main 的产物 所以 libs 也得进测试运行时
+	testImplementation fileTree(dir: 'libs', include: '*.jar')
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.14.5'
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -47,6 +48,20 @@ tasks.withType(JavaCompile).configureEach {
 
 tasks.withType(Copy).configureEach {
 	it.duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+// 元数据版本跟 gradle.properties 的 mod_version 联动 不再手改三个文件
+tasks.withType(ProcessResources).configureEach {
+	filesMatching('fabric.mod.json') {
+		expand(mod_version: project.mod_version)
+	}
+	filesMatching('META-INF/neoforge.mods.toml') {
+		expand(mod_version: project.mod_version)
+	}
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
 }
 
 // Fabric jar: main classes + fabric.mod.json only
@@ -62,7 +77,8 @@ tasks.register('neoforgeJar', Jar) {
 	dependsOn tasks.named('compileJava'), tasks.named('compileNeoforgeJava'), tasks.named('processNeoforgeResources')
 	sourceSets.main.output.classesDirs.each { from it }
 	sourceSets.neoforge.output.classesDirs.each { from it }
-	from sourceSets.neoforge.resources
+	// 用处理后的资源 否则 toml 里的 ${mod_version} 原样打进 jar
+	from sourceSets.neoforge.output.resourcesDir
 	manifest {
 		attributes('FMLModType': 'MOD')
 	}
