@@ -30,15 +30,34 @@ sourceSets {
 
 repositories {
 	mavenCentral()
+	maven { url = 'https://maven.fabricmc.net/' }
+	maven { url = 'https://maven.neoforged.net/releases' }
 }
 
 dependencies {
-	compileOnly fileTree(dir: 'libs', include: '*.jar')
-	neoforgeImplementation files("libs/fml-loader-11.0.16.jar")
+	// 有公开坐标的依赖 版本均为实际发布版本
+	compileOnly 'org.ow2.asm:asm:9.10.1'
+	compileOnly 'org.ow2.asm:asm-commons:9.10.1'
+	compileOnly 'org.slf4j:slf4j-api:2.0.16'
+	// fabric-loader 的 POM packaging 是 pom 用 @jar 直接取 jar 不解析传递依赖
+	compileOnly 'net.fabricmc:fabric-loader:0.19.3@jar'
 
-	// 用例要反射 main 的产物 所以 libs 也得进测试运行时
+	// 暮色森林 C2ME 原版 jar 没有公开 maven 坐标 按 DEVELOPING.md 放到 libs/
+	compileOnly fileTree(dir: 'libs', include: '*.jar')
+
+	neoforgeImplementation('net.neoforged.fancymodloader:loader:11.0.16') {
+		transitive = false
+	}
+
+	// 用例要反射 main 的产物 所以 libs 与上面的坐标也得进测试运行时
+	testImplementation 'org.ow2.asm:asm:9.10.1'
+	testImplementation 'org.ow2.asm:asm-commons:9.10.1'
+	testImplementation 'org.slf4j:slf4j-api:2.0.16'
+	testImplementation 'net.fabricmc:fabric-loader:0.19.3@jar'
 	testImplementation fileTree(dir: 'libs', include: '*.jar')
 	testImplementation 'org.junit.jupiter:junit-jupiter:5.14.5'
+	// Gradle 9 不再自带 JUnit Platform launcher 必须显式声明
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.14.5'
 }
 
 tasks.withType(JavaCompile).configureEach {

@@ -6,6 +6,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -38,6 +39,8 @@ class BeardBoxMathSignatureTest {
 	}
 
 	@Test
+	@EnabledIfSystemProperty(named = "tfc2me.fullRuntime", matches = "true",
+			disabledReason = "要调原版 Beardifier 会触发整个原版注册表静态初始化 需要完整游戏运行时依赖")
 	void expandedOverloadMatchesNodeOverload() {
 		var node = new BeardBoxNode(BeardBoxNode.Kind.BEARD_THIN, 0, -20, 0, 10, 10, 10, -1.0, 1.0);
 

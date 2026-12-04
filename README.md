@@ -67,3 +67,7 @@ MIT 本 mod 不包含不修改不分发 C2ME 与暮色森林的任何代码 只�
 ## 想自己构建
 
 看 [DEVELOPING.md](DEVELOPING.md) 需要 JDK 25
+
+ASM SLF4J Fabric Loader NeoForge FML 走公开 maven 坐标 版本写在 `build.gradle`
+暮色森林 C2ME C2ME OpenCL 模块和 `minecraft-common` 没有公开坐标 继续放 `libs/`
+每个 jar 的下载地址与 sha256 见 DEVELOPING 的 libs 表 照表校验 不要用来源不明的 jar
