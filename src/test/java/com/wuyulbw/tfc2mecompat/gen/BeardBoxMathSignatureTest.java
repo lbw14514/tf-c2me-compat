@@ -1,6 +1,6 @@
-package dev.lonmo.tfc2mecompat.gen;
+package com.wuyulbw.tfc2mecompat.gen;
 
-import dev.lonmo.tfc2mecompat.ast.BeardBoxNode;
+import com.wuyulbw.tfc2mecompat.ast.BeardBoxNode;
 import java.lang.invoke.MethodType;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;

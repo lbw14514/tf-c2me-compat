@@ -1,6 +1,6 @@
-package dev.lonmo.tfc2mecompat;
+package com.wuyulbw.tfc2mecompat;
 
-import dev.lonmo.tfc2mecompat.bind.TfDfBindings;
+import com.wuyulbw.tfc2mecompat.bind.TfDfBindings;
 import java.nio.file.Path;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

@@ -1,6 +1,6 @@
-package dev.lonmo.tfc2mecompat.neoforge;
+package com.wuyulbw.tfc2mecompat.neoforge;
 
-import dev.lonmo.tfc2mecompat.CompatInit;
+import com.wuyulbw.tfc2mecompat.CompatInit;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLPaths;
 

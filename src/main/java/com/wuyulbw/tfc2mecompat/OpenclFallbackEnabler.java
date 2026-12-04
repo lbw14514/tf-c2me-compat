@@ -1,4 +1,4 @@
-package dev.lonmo.tfc2mecompat;
+package com.wuyulbw.tfc2mecompat;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

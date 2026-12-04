@@ -8,7 +8,7 @@
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
-		"main": ["dev.lonmo.tfc2mecompat.TfC2meCompat"]
+		"main": ["com.wuyulbw.tfc2mecompat.TfC2meCompat"]
 	},
 	"depends": {
 		"fabricloader": ">=0.18.3",

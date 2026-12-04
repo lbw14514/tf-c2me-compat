@@ -1,8 +1,8 @@
-package dev.lonmo.tfc2mecompat.gen;
+package com.wuyulbw.tfc2mecompat.gen;
 
 import com.ishland.c2me.opts.dfc.common.gen.jvm.BytecodeEmitter;
 import com.ishland.c2me.opts.dfc.common.gen.jvm.BytecodeGen;
-import dev.lonmo.tfc2mecompat.ast.BeardBoxNode;
+import com.wuyulbw.tfc2mecompat.ast.BeardBoxNode;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.commons.InstructionAdapter;
 

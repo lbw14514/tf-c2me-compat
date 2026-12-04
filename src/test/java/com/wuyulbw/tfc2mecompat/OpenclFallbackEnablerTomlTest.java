@@ -1,4 +1,4 @@
-package dev.lonmo.tfc2mecompat;
+package com.wuyulbw.tfc2mecompat;
 
 import org.junit.jupiter.api.Test;
 

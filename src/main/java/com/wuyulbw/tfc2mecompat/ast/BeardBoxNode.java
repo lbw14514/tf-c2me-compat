@@ -1,4 +1,4 @@
-package dev.lonmo.tfc2mecompat.ast;
+package com.wuyulbw.tfc2mecompat.ast;
 
 import com.ishland.c2me.opts.dfc.common.ast.AstNode;
 import com.ishland.c2me.opts.dfc.common.ast.AstTransformer;

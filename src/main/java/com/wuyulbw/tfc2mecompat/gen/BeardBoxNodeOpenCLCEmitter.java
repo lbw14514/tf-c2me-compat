@@ -1,8 +1,8 @@
-package dev.lonmo.tfc2mecompat.gen;
+package com.wuyulbw.tfc2mecompat.gen;
 
 import com.ishland.c2me.opts.dfc.common.gen.opencl.OpenCLCEmitter;
 import com.ishland.c2me.opts.dfc.common.gen.opencl.OpenCLCGenFunctionContext;
-import dev.lonmo.tfc2mecompat.ast.BeardBoxNode;
+import com.wuyulbw.tfc2mecompat.ast.BeardBoxNode;
 
 /**
  * OpenCL C emitter for {@link BeardBoxNode}: fully inlines the box-beard math
